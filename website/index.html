@@ -105,7 +105,7 @@
 
   <section class="wrap" aria-labelledby="patterns-title">
     <h2 id="patterns-title">What counts as a read</h2>
-    <p>envtally looks for variables read by a literal name. Writes such as <code>process.env.X = "1"</code>, and names inside comments or plain strings, are not counted.</p>
+    <p>envtally looks for variables read by a literal name. Writes such as <code>process.env.X = "1"</code>, and names inside comments or plain strings, are not counted. Vue, Svelte and Astro files are the exception for strings, because quoted attributes there can hold code.</p>
     <dl class="cards">
       <div>
         <dt>JavaScript and TypeScript</dt>
