@@ -1,0 +1,21 @@
+# envtally
+
+Reports environment variable drift between your code, `.env.example` and your local `.env`.
+
+```sh
+npx envtally
+```
+
+| Flag | Meaning |
+| :-- | :-- |
+| `--example <file>` | Example file, relative to the path (default `.env.example`) |
+| `--env <file>` | Local env file, relative to the path (default `.env`); skipped if absent |
+| `--allow <NAME>` | Ignore a variable everywhere; repeatable |
+| `--ignore <glob>` | Skip matching paths; repeatable |
+| `--strict` | Exit 1 on warnings too |
+| `--json` | Print a JSON report |
+| `--no-color` | Disable colour |
+| `-h`, `--help` | Show help |
+| `-v`, `--version` | Show the version |
+
+Exit codes: `0` no errors, `1` drift found, `2` usage or runtime error.
