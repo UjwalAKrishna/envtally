@@ -1,0 +1,6 @@
+- id: envtally
+  name: envtally
+  description: Report environment variable drift between code, .env.example and .env.
+  entry: envtally
+  language: node
+  pass_filenames: false

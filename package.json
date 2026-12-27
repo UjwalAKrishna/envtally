@@ -1,0 +1,55 @@
+{
+  "name": "envtally",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI that reports environment variable drift between your code, .env.example, .env and GitHub Actions secrets.",
+  "type": "module",
+  "bin": {
+    "envtally": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm install --global=false --include=dev --ignore-scripts --no-save --no-audit --no-fund && npm run build",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UjwalAKrishna/envtally.git"
+  },
+  "homepage": "https://envtally-cli.pages.dev",
+  "bugs": {
+    "url": "https://github.com/UjwalAKrishna/envtally/issues"
+  },
+  "license": "MIT",
+  "author": "Ujwal A Krishna",
+  "keywords": [
+    "env",
+    "environment-variables",
+    "dotenv",
+    "env-file",
+    "env-example",
+    "linter",
+    "lint",
+    "cli",
+    "ci",
+    "github-actions",
+    "github-secrets",
+    "config-drift",
+    "pre-commit",
+    "developer-tools"
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

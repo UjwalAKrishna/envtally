@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80" role="img" aria-labelledby="t">
+  <title id="t">envtally</title>
+  <g fill="none" stroke-linecap="round" stroke-width="6">
+    <path stroke="#7a8794" d="M18 18v44M32 18v44M46 18v44M60 18v44"/>
+    <path stroke="#12996b" d="M8 54 70 26"/>
+  </g>
+  <text x="90" y="54" textLength="196" lengthAdjust="spacingAndGlyphs" font-family="ui-monospace,'Cascadia Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="42" font-weight="700" fill="#7a8794">env<tspan fill="#12996b">tally</tspan></text>
+</svg>
