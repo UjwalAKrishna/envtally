@@ -16,6 +16,8 @@ npx envtally
 
 [![envtally reporting three errors and three warnings on a sample project](assets/demo.gif)](assets/demo.mp4)
 
+Social preview image: [assets/og-preview.png](assets/og-preview.png)
+
 Website with an interactive replay: <https://envtally-cli.pages.dev>
 
 ## Quickstart
