@@ -1,3 +1,5 @@
+import { startMotion } from "./motion.js?v=1";
+import { startTabs } from "./tabs.js?v=1";
 import { createPlayer } from "./terminal-player.js?v=1";
 
 const status = document.querySelector("#status");
@@ -52,4 +54,6 @@ async function startReplay() {
   }
 }
 
+startTabs();
+startMotion();
 startReplay();

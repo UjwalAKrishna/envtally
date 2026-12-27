@@ -6,8 +6,8 @@
 <title>envtally: lint environment variable drift in CI and pre-commit</title>
 <meta name="description" content="Zero-dependency CLI that compares the environment variables your code reads with .env.example, your .env and the secrets your GitHub Actions workflows use.">
 <link rel="canonical" href="https://envtally-cli.pages.dev/">
-<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f8f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05070a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f8f7" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="envtally: lint environment variable drift">
@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://envtally-cli.pages.dev/og-preview.png">
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="stylesheet" href="terminal-player.css?v=1">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,131 +41,246 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
-<script type="module" src="app.js?v=1"></script>
+<script type="module" src="app.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="backdrop" aria-hidden="true"><i class="grid"></i><i class="glow one"></i><i class="glow two"></i><i class="glow three"></i></div>
 
-<header class="site-header wrap">
-  <a class="brand" href="./"><img src="logo.svg?v=1" alt="envtally" width="135" height="36"></a>
-  <nav aria-label="Primary">
-    <a href="#replay">Demo</a>
-    <a href="#install">Install</a>
-    <a href="https://github.com/UjwalAKrishna/envtally">GitHub</a>
-  </nav>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="logo.svg?v=1" alt="envtally" width="135" height="36"></a>
+    <nav aria-label="Primary">
+      <a href="#drift">Drift</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-gh" href="https://github.com/UjwalAKrishna/envtally">GitHub</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
   <section class="hero wrap" aria-labelledby="hero-title">
-    <h1 id="hero-title">envtally</h1>
-    <p class="lede">Catch the environment variable your code reads but your <code>.env.example</code> and CI settings do not know about, before it reaches production.</p>
-    <div class="command">
-      <pre><code id="hero-command">npx envtally</code></pre>
-      <button type="button" class="copy" data-copy="hero-command" aria-label="Copy the install command">Copy</button>
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>v1.0.0 on npm</p>
+    <h1 id="hero-title">Find <span class="grad">env var drift</span> before production does.</h1>
+    <p class="lede">envtally compares the variables your code reads with <code>.env.example</code>, your local <code>.env</code> and your GitHub secrets, and fails CI when one is missing.</p>
+    <div class="ring pill">
+      <div class="command">
+        <span class="dollar" aria-hidden="true">$</span>
+        <pre><code id="hero-command">npx envtally</code></pre>
+        <button type="button" class="copy" data-copy="hero-command" aria-label="Copy the install command">Copy</button>
+      </div>
     </div>
     <p class="actions">
-      <a class="button primary" href="https://github.com/UjwalAKrishna/envtally">View on GitHub</a>
-      <a class="button" href="#demo">Watch the demo</a>
+      <a class="button primary magnetic" href="https://github.com/UjwalAKrishna/envtally">View on GitHub</a>
+      <a class="button magnetic" href="#demo">Watch the demo</a>
     </p>
     <p class="note">Node.js 22 or later. No runtime dependencies. MIT licence.</p>
-  </section>
 
-  <section id="demo" class="wrap" aria-label="Demo video">
-    <video controls muted playsinline preload="metadata" poster="poster.jpg?v=1" width="1920" height="1080">
-      <source src="demo.mp4?v=1" type="video/mp4">
-      <p>Your browser cannot play this video. <a href="demo.mp4?v=1">Download the demo (MP4)</a>.</p>
-    </video>
-  </section>
-
-  <section id="replay" class="wrap" aria-labelledby="replay-title">
-    <h2 id="replay-title">Replay the real output</h2>
-    <p>The text below was captured by running the CLI on the sample projects in the repository. Pick a scene.</p>
-    <div id="terminal">
-      <p class="fallback">The interactive replay needs JavaScript. Run <code>npx envtally</code> in a project to see the report.</p>
+    <div id="replay" class="stage">
+      <h2 class="visually-hidden">Replay of the real output</h2>
+      <div class="tilt">
+        <div id="terminal">
+          <p class="fallback">The interactive replay needs JavaScript. Run <code>npx envtally</code> in a project to see the report.</p>
+        </div>
+      </div>
+      <p class="stage-note">Captured by running the CLI on the sample projects in the repository. Pick a scene.</p>
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="findings-title">
-    <h2 id="findings-title">Four kinds of drift, one table</h2>
-    <p>Errors make the exit code 1. Warnings do so only with <code>--strict</code>.</p>
-    <div class="table-scroll">
-      <table class="findings">
-        <thead>
-          <tr><th scope="col">Finding</th><th scope="col">What it means</th><th scope="col">Severity</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row"><code>missing-from-example</code></th><td>Read in code, absent from <code>.env.example</code></td><td><span class="severity error">error</span></td></tr>
-          <tr><th scope="row"><code>missing-in-ci</code></th><td>Referenced as <code>secrets.NAME</code> or <code>vars.NAME</code> in a workflow but not set on the repository (only with <code>--gh</code>)</td><td><span class="severity error">error</span></td></tr>
-          <tr><th scope="row"><code>unused</code></th><td>Listed in <code>.env.example</code> or <code>.env</code>, never read in code</td><td><span class="severity warning">warning</span></td></tr>
-          <tr><th scope="row"><code>missing-from-env</code></th><td>Listed in <code>.env.example</code>, absent from your local <code>.env</code></td><td><span class="severity warning">warning</span></td></tr>
-        </tbody>
-      </table>
+  <section id="drift" class="wrap section" aria-labelledby="drift-title">
+    <div class="head" data-reveal>
+      <p class="kicker">The problem</p>
+      <h2 id="drift-title">A new variable ships. Nobody writes it down.</h2>
+      <p>Someone adds <code>os.getenv("STRIPE_WEBHOOK_SECRET")</code> in a pull request and forgets <code>.env.example</code> and the CI secret. The tests pass, and production fails on boot. Here is the sample project in the repository, lined up name by name.</p>
+    </div>
+    <div class="board glass" id="board" data-reveal>
+      <div class="board-head" aria-hidden="true"><span>Read in code</span><span></span><span>Env files</span></div>
+      <ul class="rows" aria-label="Variables read in code compared with the env files of the sample project">
+        <li class="row ok"><span class="key "><code>DATABASE_<wbr>URL</code><small>api/settings.py</small></span><span class="wire" aria-hidden="true"></span><span class="key "><code>DATABASE_<wbr>URL</code><small>documented</small></span></li>
+        <li class="row ok"><span class="key "><code>STRIPE_<wbr>API_<wbr>KEY</code><small>api/billing.py</small></span><span class="wire" aria-hidden="true"></span><span class="key "><code>STRIPE_<wbr>API_<wbr>KEY</code><small>documented</small></span></li>
+        <li class="row ok"><span class="key "><code>LOG_<wbr>LEVEL</code><small>api/settings.py</small></span><span class="wire" aria-hidden="true"></span><span class="key "><code>LOG_<wbr>LEVEL</code><small>commented out: optional</small></span></li>
+        <li class="row warn"><span class="key "><code>REDIS_<wbr>URL</code><small>api/settings.py</small></span><span class="wire" aria-hidden="true"></span><span class="key "><code>REDIS_<wbr>URL</code><small>missing from local.env</small></span></li>
+        <li class="row error"><span class="key "><code>SESSION_<wbr>SECRET</code><small>web/server.js:3</small></span><span class="wire" aria-hidden="true"></span><span class="key ghost"><small>missing from .env.example</small></span></li>
+        <li class="row error"><span class="key "><code>STRIPE_<wbr>WEBHOOK_<wbr>SECRET</code><small>api/billing.py:6</small></span><span class="wire" aria-hidden="true"></span><span class="key ghost"><small>missing from .env.example</small></span></li>
+        <li class="row error"><span class="key "><code>VITE_<wbr>ANALYTICS_<wbr>KEY</code><small>web/client.ts:1</small></span><span class="wire" aria-hidden="true"></span><span class="key ghost"><small>missing from .env.example</small></span></li>
+        <li class="row warn unused"><span class="key ghost"><small>never read in code</small></span><span class="wire" aria-hidden="true"></span><span class="key "><code>LEGACY_<wbr>BILLING_<wbr>URL</code><small>.env.example:7</small></span></li>
+        <li class="row warn unused"><span class="key ghost"><small>never read in code</small></span><span class="wire" aria-hidden="true"></span><span class="key "><code>SMTP_<wbr>HOST</code><small>local.env:4</small></span></li>
+      </ul>
+      <div class="scan" aria-hidden="true"></div>
+      <div class="tally">
+        <p><strong class="bad">3 errors</strong>, <strong class="soso">3 warnings</strong> across 7 referenced variables</p>
+        <button type="button" class="button replay" id="board-replay" hidden>Run the comparison again</button>
+      </div>
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="patterns-title">
-    <h2 id="patterns-title">What counts as a read</h2>
-    <p>envtally looks for variables read by a literal name. Writes such as <code>process.env.X = "1"</code>, and names inside comments or plain strings, are not counted. Vue, Svelte and Astro files are the exception for strings, because quoted attributes there can hold code.</p>
-    <dl class="cards">
-      <div>
-        <dt>JavaScript and TypeScript</dt>
-        <dd>
-          <code>process.env.NAME</code>
-          <code>process.env["NAME"]</code>
-          <code>import.meta.env.NAME</code>
-          <code>Bun.env.NAME</code>
-          <code>Deno.env.get("NAME")</code>
-          <code>const { NAME } = process.env</code>
-          <span>Bracket access and destructuring also work on <code>import.meta.env</code> and <code>Bun.env</code>. Vue, Svelte and Astro files are scanned too.</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Python</dt>
-        <dd>
-          <code>os.environ["NAME"]</code>
-          <code>os.environ.get("NAME")</code>
-          <code>os.getenv("NAME")</code>
-          <span>Also the bare <code>environ</code> and <code>getenv</code> after <code>from os import ...</code>.</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Go</dt>
-        <dd>
-          <code>os.Getenv("NAME")</code>
-          <code>os.LookupEnv("NAME")</code>
-        </dd>
-      </div>
-      <div>
-        <dt>Ruby</dt>
-        <dd>
-          <code>ENV["NAME"]</code>
-          <code>ENV.fetch("NAME")</code>
-        </dd>
-      </div>
-    </dl>
+  <section id="features" class="wrap section" aria-labelledby="features-title">
+    <div class="head" data-reveal>
+      <p class="kicker">Features</p>
+      <h2 id="features-title">One table. Names only. No setup file.</h2>
+    </div>
+    <div class="bento">
+      <article class="card span4" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg>
+        <h3>Four kinds of drift</h3>
+        <p>Errors make the exit code 1. Warnings do so only with <code>--strict</code>.</p>
+        <table class="findings">
+          <thead><tr><th scope="col">Finding</th><th scope="col">What it means</th><th scope="col">Severity</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>missing-from-example</code></th><td>Read in code, absent from <code>.env.example</code></td><td><span class="severity error">error</span></td></tr>
+            <tr><th scope="row"><code>missing-in-ci</code></th><td><code>secrets.NAME</code> or <code>vars.NAME</code> in a workflow, not set on the repository (needs <code>--gh</code>)</td><td><span class="severity error">error</span></td></tr>
+            <tr><th scope="row"><code>unused</code></th><td>In <code>.env.example</code> or <code>.env</code>, never read in code</td><td><span class="severity warning">warning</span></td></tr>
+            <tr><th scope="row"><code>missing-from-env</code></th><td>In <code>.env.example</code>, absent from the local <code>.env</code></td><td><span class="severity warning">warning</span></td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article class="card span2" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 22 12a14 14 0 0 1-2.4 3M6.5 7.5A14 14 0 0 0 2 12s3.5 6 10 6a10 10 0 0 0 4-.8M10 10a3 3 0 0 0 4 4"/></svg>
+        <h3>Values stay private</h3>
+        <p>Only names are compared. Values are never checked or printed.</p>
+        <p class="mask" aria-hidden="true"><code>SESSION_SECRET=<b></b><b></b><b></b><b></b><b></b><b></b></code></p>
+      </article>
+      <article class="card span2" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></svg>
+        <h3>Checks CI secrets</h3>
+        <p><code>--gh</code> reads your workflows for <code>secrets.NAME</code> and <code>vars.NAME</code>, then asks the GitHub CLI what the repository has.</p>
+      </article>
+      <article class="card span3" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M4 12h11M11 8l4 4-4 4"/></svg>
+        <h3>Built to fail a build</h3>
+        <dl class="codes">
+          <div><dt>0</dt><dd>No errors</dd></div>
+          <div><dt>1</dt><dd>Drift found</dd></div>
+          <div><dt>2</dt><dd>Usage or runtime error</dd></div>
+        </dl>
+      </article>
+      <article class="card span3" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
+        <h3>Quiet where it should be</h3>
+        <p><code>--allow NAME</code> ignores a variable and <code>--ignore "docs/**"</code> skips paths. Names such as <code>NODE_ENV</code>, <code>CI</code>, <code>PATH</code> and <code>PORT</code> are never reported.</p>
+      </article>
+      <article class="card span3" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+        <h3>What counts as a read</h3>
+        <dl class="langs">
+          <div><dt>JavaScript and TypeScript</dt><dd><code>process.env.NAME</code> <code>process.env["NAME"]</code> <code>import.meta.env.NAME</code> <code>Bun.env.NAME</code> <code>Deno.env.get("NAME")</code> <code>const { NAME } = process.env</code></dd></div>
+          <div><dt>Python</dt><dd><code>os.environ["NAME"]</code> <code>os.environ.get("NAME")</code> <code>os.getenv("NAME")</code></dd></div>
+          <div><dt>Go</dt><dd><code>os.Getenv("NAME")</code> <code>os.LookupEnv("NAME")</code></dd></div>
+          <div><dt>Ruby</dt><dd><code>ENV["NAME"]</code> <code>ENV.fetch("NAME")</code></dd></div>
+        </dl>
+        <p class="small">Vue, Svelte and Astro files are scanned too. Writes, and names inside comments or plain strings, are not counted (Vue, Svelte and Astro strings are, because quoted attributes can hold code).</p>
+      </article>
+      <article class="card span3" data-reveal>
+        <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>
+        <h3>What it is not</h3>
+        <ul class="not">
+          <li><strong>Not a secret scanner.</strong> It does not look for leaked keys in your code or history.</li>
+          <li><strong>Not a secret manager.</strong> It does not sync, encrypt or validate values.</li>
+          <li><strong>Not a parser.</strong> Matching uses regular expressions, so dynamic lookups such as <code>process.env[key]</code> are not seen.</li>
+          <li><strong>Not online.</strong> The only network access is the <code>gh</code> lookup you ask for with <code>--gh</code>.</li>
+        </ul>
+      </article>
+    </div>
   </section>
 
-  <section id="install" class="wrap" aria-labelledby="install-title">
-    <h2 id="install-title">Add it to your project</h2>
-    <p>It needs a <code>.env.example</code> file (or another file passed with <code>--example</code>).</p>
-
-    <h3>Run it once</h3>
-    <div class="command">
-      <pre tabindex="0"><code id="snippet-npx">npx envtally</code></pre>
-      <button type="button" class="copy" data-copy="snippet-npx" aria-label="Copy the npx command">Copy</button>
+  <section class="wrap section" aria-labelledby="how-title">
+    <div class="head" data-reveal>
+      <p class="kicker">How it works</p>
+      <h2 id="how-title">Three steps, one command</h2>
     </div>
+    <ol class="steps" data-reveal>
+      <li><span class="num" aria-hidden="true">1</span><h3>Scan the code</h3><p>Inside a git work tree it scans the files git tracks or has not ignored, and records each variable name read, with file and line.</p></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>Compare the names</h3><p>The names are checked against <code>.env.example</code> and your <code>.env</code>, and with <code>--gh</code> against the repository's secrets and variables.</p></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>Report and exit</h3><p>You get one table or one JSON object. Exit code 1 means drift, so CI and pre-commit stop there.</p></li>
+    </ol>
+  </section>
 
-    <h3>package.json script</h3>
-    <div class="command">
-      <pre tabindex="0"><code id="snippet-script">npm install --save-dev envtally
+  <section class="wrap section" aria-labelledby="output-title">
+    <div class="head" data-reveal>
+      <p class="kicker">Examples</p>
+      <h2 id="output-title">Real commands, real output</h2>
+      <p>From the sample project <code>examples/drifted</code>. It keeps its local env file in <code>local.env</code>, hence <code>--env</code>.</p>
+    </div>
+    <div class="outputs">
+      <figure class="console block wide" data-reveal>
+        <figcaption><code>envtally examples/drifted --env local.env</code></figcaption>
+        <pre tabindex="0"><code><span class="d">   VARIABLE               FINDING                    LOCATION</span>
+ <span class="r">✗</span> <b>SESSION_SECRET</b>         missing from .env.example  web/server.js:3
+ <span class="r">✗</span> <b>STRIPE_WEBHOOK_SECRET</b>  missing from .env.example  api/billing.py:6 <span class="d">+1 more</span>
+ <span class="r">✗</span> <b>VITE_ANALYTICS_KEY</b>     missing from .env.example  web/client.ts:1
+ <span class="y">!</span> <b>LEGACY_BILLING_URL</b>     never read in code         .env.example:7 <span class="d">+1 more</span>
+ <span class="y">!</span> <b>REDIS_URL</b>              missing from local.env     .env.example:3
+ <span class="y">!</span> <b>SMTP_HOST</b>              never read in code         local.env:4
+
+<span class="r">3 errors</span>, <span class="y">3 warnings</span> across 7 referenced variables</code></pre>
+      </figure>
+      <figure class="console block" data-reveal>
+        <figcaption><code>--json</code> (excerpt: one of the six findings)</figcaption>
+        <pre tabindex="0"><code>{
+  "version": 1,
+  "root": "/path/to/project",
+  "summary": { "referenced": 7, "errors": 3, "warnings": 3 },
+  "findings": [
+    {
+      "kind": "missing-from-example",
+      "name": "SESSION_SECRET",
+      "severity": "error",
+      "locations": [{ "file": "web/server.js", "line": 3 }]
+    }
+  ]
+}</code></pre>
+      </figure>
+      <div class="card flags" data-reveal>
+        <h3>Flags</h3>
+        <p><code>envtally [path] [flags]</code></p>
+        <dl>
+          <div><dt><code>--example &lt;file&gt;</code></dt><dd>Example file, default <code>.env.example</code></dd></div>
+          <div><dt><code>--env &lt;file&gt;</code></dt><dd>Local env file, default <code>.env</code></dd></div>
+          <div><dt><code>--gh</code></dt><dd>Also check GitHub secrets and variables</dd></div>
+          <div><dt><code>--allow &lt;NAME&gt;</code></dt><dd>Ignore a variable; repeatable</dd></div>
+          <div><dt><code>--ignore &lt;glob&gt;</code></dt><dd>Skip matching paths; repeatable</dd></div>
+          <div><dt><code>--strict</code></dt><dd>Exit 1 on warnings too</dd></div>
+          <div><dt><code>--json</code></dt><dd>Print the JSON report only</dd></div>
+          <div><dt><code>--no-color</code></dt><dd>Disable colour</dd></div>
+          <div><dt><code>-h</code>, <code>-v</code></dt><dd>Help and version</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="wrap section" aria-labelledby="install-title">
+    <div class="head" data-reveal>
+      <p class="kicker">Install</p>
+      <h2 id="install-title">Add it to your project</h2>
+      <p>It needs a <code>.env.example</code> file, or another file passed with <code>--example</code>. Without one it stops with exit code 2.</p>
+    </div>
+    <div class="tabs glass" data-tabs data-reveal>
+      <div class="panel" id="panel-npx">
+        <h3>npx</h3>
+        <p>Run it once, with nothing to install first.</p>
+        <div class="console">
+          <pre tabindex="0"><code id="snippet-npx">npx envtally</code></pre>
+          <button type="button" class="copy" data-copy="snippet-npx" aria-label="Copy the npx command">Copy</button>
+        </div>
+      </div>
+      <div class="panel" id="panel-script">
+        <h3>npm script</h3>
+        <p>Adds <code>"lint:env": "envtally"</code> to <code>package.json</code>.</p>
+        <div class="console">
+          <pre tabindex="0"><code id="snippet-script">npm install --save-dev envtally
 npm pkg set scripts.lint:env=envtally
 npm run lint:env</code></pre>
-      <button type="button" class="copy" data-copy="snippet-script" aria-label="Copy the npm script commands">Copy</button>
-    </div>
-
-    <h3>GitHub Action</h3>
-    <div class="command">
-      <pre tabindex="0"><code id="snippet-action">name: Env
+          <button type="button" class="copy" data-copy="snippet-script" aria-label="Copy the npm script commands">Copy</button>
+        </div>
+      </div>
+      <div class="panel" id="panel-action">
+        <h3>GitHub Action</h3>
+        <p>Inputs: <code>path</code>, <code>args</code> and <code>version</code>.</p>
+        <div class="console">
+          <pre tabindex="0"><code id="snippet-action">name: Env
 on: pull_request
 jobs:
   envtally:
@@ -176,49 +291,81 @@ jobs:
         with:
           node-version: 24
       - uses: UjwalAKrishna/envtally@v1</code></pre>
-      <button type="button" class="copy" data-copy="snippet-action" aria-label="Copy the GitHub Actions workflow">Copy</button>
-    </div>
-
-    <h3>pre-commit</h3>
-    <div class="command">
-      <pre tabindex="0"><code id="snippet-precommit">repos:
+          <button type="button" class="copy" data-copy="snippet-action" aria-label="Copy the GitHub Actions workflow">Copy</button>
+        </div>
+      </div>
+      <div class="panel" id="panel-precommit">
+        <h3>pre-commit</h3>
+        <p>The hook checks the whole repository, not only staged files.</p>
+        <div class="console">
+          <pre tabindex="0"><code id="snippet-precommit">repos:
   - repo: https://github.com/UjwalAKrishna/envtally
     rev: v1.0.0
     hooks:
       - id: envtally</code></pre>
-      <button type="button" class="copy" data-copy="snippet-precommit" aria-label="Copy the pre-commit configuration">Copy</button>
+          <button type="button" class="copy" data-copy="snippet-precommit" aria-label="Copy the pre-commit configuration">Copy</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="not-title">
-    <h2 id="not-title">What it is not</h2>
-    <ul class="not">
-      <li><strong>Not a secret scanner.</strong> It does not look for leaked keys in your code or history.</li>
-      <li><strong>Not a secret manager.</strong> It does not sync, encrypt or validate values. It only compares names.</li>
-      <li><strong>No network calls</strong>, except the optional <code>gh</code> lookup you ask for with <code>--gh</code>. That lookup sees repository secrets and variables only; organisation and environment ones have to be listed with <code>--allow</code>.</li>
-      <li><strong>Not a parser.</strong> Matching is regex based, so dynamic lookups such as <code>process.env[key]</code> are not seen.</li>
-    </ul>
+  <section id="demo" class="wrap section" aria-labelledby="demo-title">
+    <div class="head" data-reveal>
+      <p class="kicker">Demo</p>
+      <h2 id="demo-title">Watch it run</h2>
+    </div>
+    <div class="video ring" data-reveal>
+      <video controls muted playsinline preload="metadata" poster="poster.jpg?v=1" width="1920" height="1080">
+        <source src="demo.mp4?v=1" type="video/mp4">
+        <p>Your browser cannot play this video. <a href="demo.mp4?v=1">Download the demo (MP4)</a>.</p>
+      </video>
+    </div>
   </section>
 
-  <section class="wrap cta" aria-labelledby="cta-title">
-    <h2 id="cta-title">Useful? Star the repository</h2>
-    <p>A star helps other people find the tool. Bug reports for patterns it misses are just as welcome.</p>
-    <p class="actions">
-      <a class="button primary" href="https://github.com/UjwalAKrishna/envtally">Star on GitHub</a>
-      <a class="button" href="https://github.com/UjwalAKrishna/envtally/issues">Report an issue</a>
-    </p>
+  <section id="faq" class="wrap section narrow" aria-labelledby="faq-title">
+    <div class="head" data-reveal>
+      <p class="kicker">FAQ</p>
+      <h2 id="faq-title">Common questions</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <details><summary>Does it read or print my secret values?</summary><p>No. Only names are compared. Values are never checked or printed.</p></details>
+      <details><summary>Does it make network calls?</summary><p>Only the <code>gh</code> lookup behind <code>--gh</code>.</p></details>
+      <details><summary>My project has no <code>.env.example</code>. What now?</summary><p>envtally stops with exit code 2. Create an empty file and run it again: every variable your code reads is listed as missing.</p></details>
+      <details><summary>Why is a variable I use reported as unused?</summary><p>Variables read through a config library, a framework or a wrapper function are not seen, and neither are those used only by Docker Compose, shell scripts or other tools. Silence them with <code>--allow</code>.</p></details>
+      <details><summary>Why does <code>--gh</code> report an organisation secret as missing?</summary><p>Only repository-level secrets and variables are listed. Pass organisation and environment ones with <code>--allow</code>.</p></details>
+      <details><summary>How do I use <code>--gh</code> in GitHub Actions?</summary><p>The default <code>GITHUB_TOKEN</code> cannot list secrets. Pass a token that can read the repository's secrets and variables as <code>GH_TOKEN</code>. <a href="https://github.com/UjwalAKrishna/envtally#checking-github-secrets-and-variables">See the example</a>.</p></details>
+      <details><summary>Can I use it in a monorepo?</summary><p>Yes, with one example file per run. Run it once per package directory.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="cta-title">
+    <div class="ring cta" data-reveal>
+      <div class="cta-inner">
+        <h2 id="cta-title">Tally your variables before you merge.</h2>
+        <p>If it helps, a star helps other people find it. Bug reports for patterns it misses are just as welcome.</p>
+        <div class="console compact">
+          <pre tabindex="0"><code id="cta-command">npx envtally</code></pre>
+          <button type="button" class="copy" data-copy="cta-command" aria-label="Copy the npx command">Copy</button>
+        </div>
+        <p class="actions">
+          <a class="button primary magnetic" href="https://github.com/UjwalAKrishna/envtally">Star on GitHub</a>
+          <a class="button magnetic" href="https://github.com/UjwalAKrishna/envtally/issues">Report an issue</a>
+        </p>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <p>envtally is released under the <a href="https://github.com/UjwalAKrishna/envtally/blob/main/LICENSE">MIT licence</a>.</p>
-    <p>
-      <a href="https://github.com/UjwalAKrishna/envtally">Source</a>
-      <a href="https://www.npmjs.com/package/envtally">npm</a>
-      <a href="https://github.com/UjwalAKrishna/envtally/releases">Releases</a>
-      <a href="https://github.com/UjwalAKrishna/envtally#readme">Documentation</a>
-    </p>
+    <ul>
+      <li><a href="https://github.com/UjwalAKrishna/envtally">GitHub</a></li>
+      <li><a href="https://www.npmjs.com/package/envtally">npm</a></li>
+      <li><a href="https://github.com/UjwalAKrishna/envtally/issues">Issues</a></li>
+      <li><a href="https://github.com/UjwalAKrishna/envtally/releases">Releases</a></li>
+      <li><a href="https://github.com/UjwalAKrishna/envtally#readme">Documentation</a></li>
+    </ul>
   </div>
 </footer>
 <p id="status" class="visually-hidden" role="status"></p>
