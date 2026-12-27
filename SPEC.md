@@ -56,6 +56,9 @@ directory, skipping `node_modules`, `.git`, `dist`, `build`, `out`, `.next`, `co
 - Go: `os.Getenv("NAME")`, `os.LookupEnv("NAME")`.
 - Ruby: `ENV["NAME"]`, `ENV.fetch("NAME")`.
 Names must match `[A-Za-z_][A-Za-z0-9_]*`. Dynamic lookups (`process.env[key]`) are ignored.
+Bracket access and destructuring also apply to `import.meta.env` and `Bun.env`. Writes (`process.env.X = ...`,
+`delete process.env.X`) are not reads. Names in comments or plain string contents do not count, except that strings
+in `.vue`, `.svelte` and `.astro` files are scanned because quoted attributes hold code.
 
 Built-in allow list (never reported): `NODE_ENV`, `CI`, `PATH`, `HOME`, `USER`, `SHELL`, `PWD`, `TERM`, `TZ`, `LANG`,
 `TMPDIR`, `TEMP`, `TMP`, `DEBUG`, `PORT`, `HOSTNAME`, `NO_COLOR`, `FORCE_COLOR`, `GITHUB_*`, `RUNNER_*`,
@@ -75,6 +78,9 @@ A commented-out key (`# KEY=`) in `.env.example` counts as documented.
 
 `--gh` runs `gh secret list --json name` and `gh variable list --json name` in the target directory.
 `GITHUB_TOKEN` is always considered set. If `gh` is missing or fails, exit 2 with a clear message.
+Only references inside `${{ }}` expressions and `if:` conditions count, and names are compared without regard to
+case. `gh` lists repository-level names only, so organisation and environment secrets and variables are reported as
+missing unless passed to `--allow`.
 
 ### Human output
 A single table: status marker, variable name, finding, first location (`file:line`, `+N more`), then a one-line
@@ -99,6 +105,7 @@ Findings are sorted by severity, then name. File paths use forward slashes, rela
 src/cli.ts            argument parsing, exit codes, wiring (bin entry)
 src/discover.ts       file discovery
 src/scan.ts           reference extraction (pure: text in, references out)
+src/mask.ts           tells comments and string contents apart from code (pure)
 src/envfile.ts        env file parser (pure)
 src/workflows.ts      secrets./vars. extraction from workflow YAML (pure)
 src/github.ts         gh CLI lookup
@@ -137,7 +144,7 @@ MARKETING/            distribution-plan.md, launch-pack.md
 - `wrangler.toml` at repo root with `pages_build_output_dir = "website"`; `website/_headers` for cache and security headers.
 - Deploy: `npx wrangler pages deploy website --project-name envtally-cli`.
 - Interactive demo: an in-page terminal that replays real CLI output captured from `examples/` into
-  `website/demo-data.json` (scenario picker: default run, `--json`, clean run).
+  `website/demo-data.json` (scenario picker: default run, `--json`, clean run, GitHub Action workflow).
 
 ## 9. Demo media
 `scripts/demo/` holds a capture script (runs the real CLI on `examples/`), a terminal player page and a Playwright
