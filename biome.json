@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!dist", "!website", "!assets", "!scripts/demo"]
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!dist",
+      "!website",
+      "!assets",
+      "!scripts/demo"
+    ]
   },
   "formatter": {
     "enabled": true,
