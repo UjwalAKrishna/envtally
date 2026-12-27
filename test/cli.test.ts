@@ -115,3 +115,17 @@ test("exits 2 with a message on stderr for usage errors", () => {
     assert.match(stderr, message);
   }
 });
+
+test("exits 2 when --gh is used and gh is not installed", () => {
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(([key]) => key.toUpperCase() !== "PATH"),
+  );
+  const { status, stdout, stderr } = spawnSync(
+    process.execPath,
+    ["src/cli.ts", ...DRIFTED, "--gh"],
+    { cwd: repository, encoding: "utf8", env: { ...env, PATH: "" } },
+  );
+  assert.match(stderr, /gh was not found/);
+  assert.equal(stdout, "");
+  assert.equal(status, 2);
+});

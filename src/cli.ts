@@ -2,21 +2,30 @@
 import { readFile, stat } from "node:fs/promises";
 import { relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { type AnalysisInput, analyze, type EnvFile } from "./analyze.ts";
+import {
+  type AnalysisInput,
+  analyze,
+  type CiState,
+  type EnvFile,
+} from "./analyze.ts";
 import { discoverFiles, isNotFound, readSource } from "./discover.ts";
 import { parseEnvFile } from "./envfile.ts";
+import { fetchRepositorySettings } from "./github.ts";
 import { renderJson, renderTable } from "./report.ts";
 import { isScannable, scanSource } from "./scan.ts";
+import { isWorkflow, scanWorkflow } from "./workflows.ts";
 
 const HELP = `Usage: envtally [path] [flags]
 
-Reports environment variable drift between code, .env.example and .env.
+Reports environment variable drift between code, .env.example, .env and
+GitHub Actions secrets.
 
   path               Directory to check (default: .)
 
 Flags:
   --example <file>   Example file, relative to path (default: .env.example)
   --env <file>       Local env file, relative to path (default: .env); skipped if absent
+  --gh               Check workflow secrets and variables against GitHub (needs gh)
   --allow <NAME>     Ignore a variable everywhere; repeatable
   --ignore <glob>    Skip matching paths (*, **, ?); repeatable
   --strict           Exit 1 on warnings too
@@ -35,6 +44,7 @@ function parseArguments(args: string[]) {
     options: {
       example: { type: "string", default: ".env.example" },
       env: { type: "string", default: ".env" },
+      gh: { type: "boolean", default: false },
       allow: { type: "string", multiple: true, default: [] },
       ignore: { type: "string", multiple: true, default: [] },
       strict: { type: "boolean", default: false },
@@ -117,6 +127,22 @@ async function collectReferences(
   return references;
 }
 
+async function collectCiState(
+  root: string,
+  files: readonly string[],
+): Promise<CiState> {
+  const { secrets, variables } = await fetchRepositorySettings(root);
+  const references: CiState["references"][number][] = [];
+  for (const file of files.filter(isWorkflow)) {
+    const source = await readSource(root, file);
+    if (source === null) continue;
+    for (const reference of scanWorkflow(source)) {
+      references.push({ ...reference, file });
+    }
+  }
+  return { references, secrets, variables };
+}
+
 async function run(args: string[]): Promise<number> {
   const options = parseArguments(args);
   if (options.help) {
@@ -144,7 +170,7 @@ async function run(args: string[]): Promise<number> {
     references: await collectReferences(root, files),
     example,
     env: await loadEnvFile(root, options.env),
-    ci: null,
+    ci: options.gh ? await collectCiState(root, files) : null,
     allow: options.allow,
   });
 

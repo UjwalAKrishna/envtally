@@ -1,6 +1,6 @@
 # envtally
 
-Reports environment variable drift between your code, `.env.example` and your local `.env`.
+Reports environment variable drift between your code, `.env.example`, your local `.env` and GitHub Actions secrets.
 
 ```sh
 npx envtally
@@ -10,6 +10,7 @@ npx envtally
 | :-- | :-- |
 | `--example <file>` | Example file, relative to the path (default `.env.example`) |
 | `--env <file>` | Local env file, relative to the path (default `.env`); skipped if absent |
+| `--gh` | Check workflow secrets and variables against GitHub; needs an authenticated `gh` |
 | `--allow <NAME>` | Ignore a variable everywhere; repeatable |
 | `--ignore <glob>` | Skip matching paths; repeatable |
 | `--strict` | Exit 1 on warnings too |
