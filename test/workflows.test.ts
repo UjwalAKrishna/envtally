@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { scanWorkflow } from "../src/workflows.ts";
+import { isWorkflow, scanWorkflow } from "../src/workflows.ts";
 
 function found(text: string): string[] {
   return scanWorkflow(text).map(
@@ -49,4 +49,12 @@ test("ignores comments but keeps a hash inside quotes", () => {
     'run: echo "issue #5 $' + '{{ secrets.C }}"',
   ].join("\n");
   assert.deepEqual(found(text), ["secrets.C:3"]);
+});
+
+test("recognizes workflow files", () => {
+  assert.equal(isWorkflow(".github/workflows/ci.yml"), true);
+  assert.equal(isWorkflow(".github/workflows/ci.yaml"), true);
+  assert.equal(isWorkflow(".github/workflows/nested/ci.yml"), false);
+  assert.equal(isWorkflow("app/.github/workflows/ci.yml"), false);
+  assert.equal(isWorkflow(".github/dependabot.yml"), false);
 });

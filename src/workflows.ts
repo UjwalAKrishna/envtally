@@ -48,3 +48,7 @@ export function scanWorkflow(text: string): WorkflowReference[] {
   }
   return references;
 }
+
+export function isWorkflow(file: string): boolean {
+  return /^\.github\/workflows\/[^/]+\.ya?ml$/.test(file);
+}
