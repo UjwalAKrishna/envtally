@@ -18,6 +18,7 @@
     "lint": "biome check .",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
     "test": "node --test \"test/**/*.test.ts\""
   },
   "repository": {
