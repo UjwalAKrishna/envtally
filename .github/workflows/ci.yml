@@ -104,4 +104,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: node dist/cli.js . --ignore "examples/**" --ignore "test/**"
+      - run: node dist/cli.js . --ignore "examples/**" --ignore "test/**" --ignore "scripts/demo/**"
