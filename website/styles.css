@@ -1,0 +1,435 @@
+:root {
+  --bg: #0b0d10;
+  --surface: #13171c;
+  --border: #2c323a;
+  --text: #e8ebee;
+  --muted: #a5aeb8;
+  --accent: #34d399;
+  --on-accent: #05130d;
+  --link: #5fe0b0;
+  --error: #ff9497;
+  --warning: #f5d68b;
+  --mono: "Cascadia Mono", "SF Mono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --tp-accent: var(--accent);
+  color-scheme: dark light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f8f9;
+    --surface: #ffffff;
+    --border: #d3d8de;
+    --text: #15191e;
+    --muted: #525c67;
+    --accent: #0f7a55;
+    --on-accent: #ffffff;
+    --link: #0b6b4a;
+    --error: #b4232a;
+    --warning: #7a5300;
+  }
+
+  /* The terminal stays dark, so its prompt keeps the bright accent. */
+  .tp-window {
+    --tp-accent: #34d399;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+}
+
+code {
+  font-size: 0.9em;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem);
+}
+
+h3 {
+  margin: 1.75rem 0 0.6rem;
+  font-size: 1.05rem;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+main > section {
+  padding-block: clamp(2rem, 6vw, 3.5rem);
+  scroll-margin-top: 1rem;
+}
+
+.skip {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 1;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+
+.brand {
+  display: flex;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-header nav a {
+  padding-block: 0.4rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  text-align: center;
+}
+
+main > .hero {
+  padding-block-end: 1rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 1.5rem + 5vw, 4.5rem);
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  max-width: 38rem;
+  margin: 0.75rem auto 1.75rem;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.35rem);
+  text-wrap: balance;
+}
+
+.hero .command {
+  max-width: 24rem;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.command {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.command pre {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding-block: 0.55rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.command pre code {
+  font-size: inherit;
+}
+
+.copy,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.copy {
+  flex: none;
+  min-width: 4.75rem;
+  padding: 0.3rem 0.75rem;
+  background: var(--bg);
+  font-size: 0.875rem;
+}
+
+.copy:hover,
+.button:hover {
+  border-color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block: 1.25rem;
+}
+
+.button {
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #0a0c0f;
+}
+
+#terminal {
+  margin-top: 1.25rem;
+}
+
+.fallback {
+  color: var(--muted);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+thead th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.severity {
+  font-weight: 700;
+}
+
+.severity.error {
+  color: var(--error);
+}
+
+.severity.warning {
+  color: var(--warning);
+}
+
+@media (max-width: 40rem) {
+  .findings thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .findings,
+  .findings tbody,
+  .findings tr,
+  .findings th,
+  .findings td {
+    display: block;
+  }
+
+  .findings tr {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .findings th,
+  .findings td {
+    padding: 0.15rem 0;
+    border: 0;
+    white-space: normal;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+}
+
+.cards > div {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.cards dt {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.cards dd {
+  margin: 0;
+}
+
+.cards dd > code {
+  display: block;
+}
+
+.cards dd > span {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.not {
+  padding-left: 1.25rem;
+}
+
+.not li {
+  margin-bottom: 0.75rem;
+}
+
+.cta {
+  text-align: center;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-block: 1rem;
+}
+
+.site-footer a + a {
+  margin-left: 1rem;
+}
+
+/* On narrow screens the copy button sits above the code, so it does not squeeze it. */
+@media (max-width: 40rem) {
+  #install .command {
+    flex-direction: column;
+    padding: 0.5rem 0.75rem;
+  }
+
+  #install .copy {
+    order: -1;
+    align-self: flex-end;
+  }
+
+  #install .command pre {
+    width: 100%;
+    font-size: 0.8rem;
+  }
+}
+
+/* Keeps flags such as --gh from breaking at their hyphens. */
+p code,
+li code,
+td code {
+  white-space: nowrap;
+}
