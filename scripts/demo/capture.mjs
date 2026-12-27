@@ -32,7 +32,7 @@ await writeDemoData(fromRepo('website/demo-data.json'), {
   product: 'envtally',
   tagline: 'Catch env var drift before it crashes production.',
   install: 'npx envtally',
-  url: 'https://envtally.pages.dev',
+  url: 'https://envtally-cli.pages.dev',
   accent: '#34d399',
   og: { command: 'npx envtally --env local.env', text: drifted.output },
   scenes: [

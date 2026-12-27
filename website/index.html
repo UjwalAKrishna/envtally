@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>envtally: lint environment variable drift in CI and pre-commit</title>
 <meta name="description" content="Zero-dependency CLI that compares the environment variables your code reads with .env.example, your .env and the secrets your GitHub Actions workflows use.">
-<link rel="canonical" href="https://envtally.pages.dev/">
+<link rel="canonical" href="https://envtally-cli.pages.dev/">
 <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f8f9" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="envtally: lint environment variable drift">
 <meta property="og:description" content="Find the variables your code reads that .env.example, your .env or your GitHub repository do not know about.">
-<meta property="og:url" content="https://envtally.pages.dev/">
-<meta property="og:image" content="https://envtally.pages.dev/og-preview.png">
+<meta property="og:url" content="https://envtally-cli.pages.dev/">
+<meta property="og:image" content="https://envtally-cli.pages.dev/og-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="envtally report listing three errors and three warnings in a sample project">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="envtally: lint environment variable drift">
 <meta name="twitter:description" content="Find the variables your code reads that .env.example, your .env or your GitHub repository do not know about.">
-<meta name="twitter:image" content="https://envtally.pages.dev/og-preview.png">
+<meta name="twitter:image" content="https://envtally-cli.pages.dev/og-preview.png">
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="stylesheet" href="terminal-player.css?v=1">
 <link rel="stylesheet" href="styles.css?v=1">
@@ -30,7 +30,7 @@
   "@type": "SoftwareApplication",
   "name": "envtally",
   "description": "Zero-dependency command line linter for environment variable drift between code, .env.example, .env and GitHub Actions secrets.",
-  "url": "https://envtally.pages.dev/",
+  "url": "https://envtally-cli.pages.dev/",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Linux, macOS, Windows",
   "softwareRequirements": "Node.js 22 or later",
@@ -105,7 +105,7 @@
 
   <section class="wrap" aria-labelledby="patterns-title">
     <h2 id="patterns-title">What counts as a read</h2>
-    <p>envtally looks for variables read by a literal name. Writes such as <code>process.env.X = "1"</code>, and names inside comments or plain strings, are not counted.</p>
+    <p>envtally looks for variables read by a literal name. Writes such as <code>process.env.X = "1"</code>, and names inside comments or plain strings, are not counted. Vue, Svelte and Astro files are the exception for strings, because quoted attributes there can hold code.</p>
     <dl class="cards">
       <div>
         <dt>JavaScript and TypeScript</dt>
