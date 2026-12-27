@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>envtally: lint environment variable drift in CI and pre-commit</title>
+<meta name="description" content="Zero-dependency CLI that compares the environment variables your code reads with .env.example, your .env and the secrets your GitHub Actions workflows use.">
+<link rel="canonical" href="https://envtally.pages.dev/">
+<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8f9" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="envtally: lint environment variable drift">
+<meta property="og:description" content="Find the variables your code reads that .env.example, your .env or your GitHub repository do not know about.">
+<meta property="og:url" content="https://envtally.pages.dev/">
+<meta property="og:image" content="https://envtally.pages.dev/og-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="envtally report listing three errors and three warnings in a sample project">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="envtally: lint environment variable drift">
+<meta name="twitter:description" content="Find the variables your code reads that .env.example, your .env or your GitHub repository do not know about.">
+<meta name="twitter:image" content="https://envtally.pages.dev/og-preview.png">
+<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+<link rel="stylesheet" href="terminal-player.css?v=1">
+<link rel="stylesheet" href="styles.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "envtally",
+  "description": "Zero-dependency command line linter for environment variable drift between code, .env.example, .env and GitHub Actions secrets.",
+  "url": "https://envtally.pages.dev/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "softwareRequirements": "Node.js 22 or later",
+  "softwareVersion": "1.0.0",
+  "license": "https://opensource.org/license/mit",
+  "codeRepository": "https://github.com/UjwalAKrishna/envtally",
+  "author": { "@type": "Person", "name": "Ujwal A Krishna" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="module" src="app.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header wrap">
+  <a class="brand" href="./"><img src="logo.svg?v=1" alt="envtally" width="135" height="36"></a>
+  <nav aria-label="Primary">
+    <a href="#replay">Demo</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/UjwalAKrishna/envtally">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <h1 id="hero-title">envtally</h1>
+    <p class="lede">Catch the environment variable your code reads but your <code>.env.example</code> and CI settings do not know about, before it reaches production.</p>
+    <div class="command">
+      <pre><code id="hero-command">npx envtally</code></pre>
+      <button type="button" class="copy" data-copy="hero-command" aria-label="Copy the install command">Copy</button>
+    </div>
+    <p class="actions">
+      <a class="button primary" href="https://github.com/UjwalAKrishna/envtally">View on GitHub</a>
+      <a class="button" href="#demo">Watch the demo</a>
+    </p>
+    <p class="note">Node.js 22 or later. No runtime dependencies. MIT licence.</p>
+  </section>
+
+  <section id="demo" class="wrap" aria-label="Demo video">
+    <video controls muted playsinline preload="metadata" poster="poster.jpg?v=1" width="1920" height="1080">
+      <source src="demo.mp4?v=1" type="video/mp4">
+      <p>Your browser cannot play this video. <a href="demo.mp4?v=1">Download the demo (MP4)</a>.</p>
+    </video>
+  </section>
+
+  <section id="replay" class="wrap" aria-labelledby="replay-title">
+    <h2 id="replay-title">Replay the real output</h2>
+    <p>The text below was captured by running the CLI on the sample projects in the repository. Pick a scene.</p>
+    <div id="terminal">
+      <p class="fallback">The interactive replay needs JavaScript. Run <code>npx envtally</code> in a project to see the report.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="findings-title">
+    <h2 id="findings-title">Four kinds of drift, one table</h2>
+    <p>Errors make the exit code 1. Warnings do so only with <code>--strict</code>.</p>
+    <div class="table-scroll">
+      <table class="findings">
+        <thead>
+          <tr><th scope="col">Finding</th><th scope="col">What it means</th><th scope="col">Severity</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>missing-from-example</code></th><td>Read in code, absent from <code>.env.example</code></td><td><span class="severity error">error</span></td></tr>
+          <tr><th scope="row"><code>missing-in-ci</code></th><td>Referenced as <code>secrets.NAME</code> or <code>vars.NAME</code> in a workflow but not set on the repository (only with <code>--gh</code>)</td><td><span class="severity error">error</span></td></tr>
+          <tr><th scope="row"><code>unused</code></th><td>Listed in <code>.env.example</code> or <code>.env</code>, never read in code</td><td><span class="severity warning">warning</span></td></tr>
+          <tr><th scope="row"><code>missing-from-env</code></th><td>Listed in <code>.env.example</code>, absent from your local <code>.env</code></td><td><span class="severity warning">warning</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="patterns-title">
+    <h2 id="patterns-title">What counts as a read</h2>
+    <p>envtally looks for variables read by a literal name. Writes such as <code>process.env.X = "1"</code>, and names inside comments or plain strings, are not counted.</p>
+    <dl class="cards">
+      <div>
+        <dt>JavaScript and TypeScript</dt>
+        <dd>
+          <code>process.env.NAME</code>
+          <code>process.env["NAME"]</code>
+          <code>import.meta.env.NAME</code>
+          <code>Bun.env.NAME</code>
+          <code>Deno.env.get("NAME")</code>
+          <code>const { NAME } = process.env</code>
+          <span>Bracket access and destructuring also work on <code>import.meta.env</code> and <code>Bun.env</code>. Vue, Svelte and Astro files are scanned too.</span>
+        </dd>
+      </div>
+      <div>
+        <dt>Python</dt>
+        <dd>
+          <code>os.environ["NAME"]</code>
+          <code>os.environ.get("NAME")</code>
+          <code>os.getenv("NAME")</code>
+          <span>Also the bare <code>environ</code> and <code>getenv</code> after <code>from os import ...</code>.</span>
+        </dd>
+      </div>
+      <div>
+        <dt>Go</dt>
+        <dd>
+          <code>os.Getenv("NAME")</code>
+          <code>os.LookupEnv("NAME")</code>
+        </dd>
+      </div>
+      <div>
+        <dt>Ruby</dt>
+        <dd>
+          <code>ENV["NAME"]</code>
+          <code>ENV.fetch("NAME")</code>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="install" class="wrap" aria-labelledby="install-title">
+    <h2 id="install-title">Add it to your project</h2>
+    <p>It needs a <code>.env.example</code> file (or another file passed with <code>--example</code>).</p>
+
+    <h3>Run it once</h3>
+    <div class="command">
+      <pre tabindex="0"><code id="snippet-npx">npx envtally</code></pre>
+      <button type="button" class="copy" data-copy="snippet-npx" aria-label="Copy the npx command">Copy</button>
+    </div>
+
+    <h3>package.json script</h3>
+    <div class="command">
+      <pre tabindex="0"><code id="snippet-script">npm install --save-dev envtally
+npm pkg set scripts.lint:env=envtally
+npm run lint:env</code></pre>
+      <button type="button" class="copy" data-copy="snippet-script" aria-label="Copy the npm script commands">Copy</button>
+    </div>
+
+    <h3>GitHub Action</h3>
+    <div class="command">
+      <pre tabindex="0"><code id="snippet-action">name: Env
+on: pull_request
+jobs:
+  envtally:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: UjwalAKrishna/envtally@v1</code></pre>
+      <button type="button" class="copy" data-copy="snippet-action" aria-label="Copy the GitHub Actions workflow">Copy</button>
+    </div>
+
+    <h3>pre-commit</h3>
+    <div class="command">
+      <pre tabindex="0"><code id="snippet-precommit">repos:
+  - repo: https://github.com/UjwalAKrishna/envtally
+    rev: v1.0.0
+    hooks:
+      - id: envtally</code></pre>
+      <button type="button" class="copy" data-copy="snippet-precommit" aria-label="Copy the pre-commit configuration">Copy</button>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="not-title">
+    <h2 id="not-title">What it is not</h2>
+    <ul class="not">
+      <li><strong>Not a secret scanner.</strong> It does not look for leaked keys in your code or history.</li>
+      <li><strong>Not a secret manager.</strong> It does not sync, encrypt or validate values. It only compares names.</li>
+      <li><strong>No network calls</strong>, except the optional <code>gh</code> lookup you ask for with <code>--gh</code>. That lookup sees repository secrets and variables only; organisation and environment ones have to be listed with <code>--allow</code>.</li>
+      <li><strong>Not a parser.</strong> Matching is regex based, so dynamic lookups such as <code>process.env[key]</code> are not seen.</li>
+    </ul>
+  </section>
+
+  <section class="wrap cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Useful? Star the repository</h2>
+    <p>A star helps other people find the tool. Bug reports for patterns it misses are just as welcome.</p>
+    <p class="actions">
+      <a class="button primary" href="https://github.com/UjwalAKrishna/envtally">Star on GitHub</a>
+      <a class="button" href="https://github.com/UjwalAKrishna/envtally/issues">Report an issue</a>
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>envtally is released under the <a href="https://github.com/UjwalAKrishna/envtally/blob/main/LICENSE">MIT licence</a>.</p>
+    <p>
+      <a href="https://github.com/UjwalAKrishna/envtally">Source</a>
+      <a href="https://www.npmjs.com/package/envtally">npm</a>
+      <a href="https://github.com/UjwalAKrishna/envtally/releases">Releases</a>
+      <a href="https://github.com/UjwalAKrishna/envtally#readme">Documentation</a>
+    </p>
+  </div>
+</footer>
+<p id="status" class="visually-hidden" role="status"></p>
+</body>
+</html>
