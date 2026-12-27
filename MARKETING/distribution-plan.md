@@ -104,7 +104,7 @@ Nothing to submit. Users point at the repository and `rev: v1.0.0`.
 
 ```sh
 npx wrangler login
-npx wrangler pages project create envtally-cli --production-branch main
+npx wrangler pages project create envtally-cli --production-branch main --force
 npx wrangler pages deploy website --project-name envtally-cli
 ```
 

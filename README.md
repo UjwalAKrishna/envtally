@@ -213,7 +213,7 @@ The landing page in `website/` is static and has no build step. `wrangler.toml` 
 
 ```sh
 npx wrangler login
-npx wrangler pages project create envtally-cli --production-branch main
+npx wrangler pages project create envtally-cli --production-branch main --force
 npx wrangler pages deploy website --project-name envtally-cli
 ```
 
