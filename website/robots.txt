@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://envtally.pages.dev/sitemap.xml
+Sitemap: https://envtally-cli.pages.dev/sitemap.xml

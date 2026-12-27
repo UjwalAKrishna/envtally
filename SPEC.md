@@ -129,13 +129,13 @@ MARKETING/            distribution-plan.md, launch-pack.md
 | GitHub Releases | changelog | `release.yml` creates the release with generated notes |
 
 `package.json`: name `envtally`, version `1.0.0`, `bin`, `files` (`dist`, `README.md`, `LICENSE`), `engines`,
-`repository`, `homepage` `https://envtally.pages.dev`, `bugs`, and 12-15 search keywords.
+`repository`, `homepage` `https://envtally-cli.pages.dev`, `bugs`, and 12-15 search keywords.
 
 ## 8. Website and hosting
-- Target: **Cloudflare Pages**, project name `envtally`, URL `https://envtally.pages.dev`.
+- Target: **Cloudflare Pages**, project name `envtally-cli` (`envtally.pages.dev` belongs to an unrelated project), URL `https://envtally-cli.pages.dev`.
 - `website/` is plain HTML, CSS and vanilla JS. No framework, no build step, no external fonts or scripts.
 - `wrangler.toml` at repo root with `pages_build_output_dir = "website"`; `website/_headers` for cache and security headers.
-- Deploy: `npx wrangler pages deploy website --project-name envtally`.
+- Deploy: `npx wrangler pages deploy website --project-name envtally-cli`.
 - Interactive demo: an in-page terminal that replays real CLI output captured from `examples/` into
   `website/demo-data.json` (scenario picker: default run, `--json`, clean run).
 
