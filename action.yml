@@ -1,0 +1,32 @@
+name: envtally
+description: Report environment variable drift between code, .env.example and GitHub Actions secrets.
+author: Ujwal A Krishna
+
+branding:
+  icon: check-square
+  color: green
+
+inputs:
+  path:
+    description: Directory to check.
+    default: "."
+  args:
+    description: Extra flags, separated by spaces, for example "--strict --ignore docs/**". Quotes are not interpreted.
+    default: ""
+  version:
+    description: envtally version or dist-tag to run from npm.
+    default: latest
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ENVTALLY_PATH: ${{ inputs.path }}
+        ENVTALLY_ARGS: ${{ inputs.args }}
+        ENVTALLY_VERSION: ${{ inputs.version }}
+      run: |
+        # Inputs arrive through the environment so that they cannot inject shell code.
+        # Splitting ENVTALLY_ARGS is intended; set -f keeps its globs from being expanded.
+        set -f
+        npx --yes "envtally@${ENVTALLY_VERSION}" "${ENVTALLY_PATH}" ${ENVTALLY_ARGS}
