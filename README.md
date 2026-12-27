@@ -15,7 +15,7 @@ npx envtally
 | `--ignore <glob>` | Skip matching paths; repeatable |
 | `--strict` | Exit 1 on warnings too |
 | `--json` | Print a JSON report |
-| `--no-color` | Disable colour |
+| `--no-color` | Disable colour; `NO_COLOR` does the same, and `FORCE_COLOR=1` enables colour without a terminal |
 | `-h`, `--help` | Show help |
 | `-v`, `--version` | Show the version |
 

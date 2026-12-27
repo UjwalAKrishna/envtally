@@ -30,7 +30,7 @@ Flags:
   --ignore <glob>    Skip matching paths (*, **, ?); repeatable
   --strict           Exit 1 on warnings too
   --json             Print a JSON report
-  --no-color         Disable colour (also: NO_COLOR)
+  --no-color         Disable colour (also: NO_COLOR); FORCE_COLOR=1 forces it on
   -h, --help         Show this help
   -v, --version      Show the version
 
@@ -177,10 +177,11 @@ async function run(args: string[]): Promise<number> {
   if (options.json) {
     process.stdout.write(renderJson(analysis, root));
   } else {
-    const color =
-      process.stdout.isTTY === true &&
-      !process.env.NO_COLOR &&
-      !options["no-color"];
+    const { NO_COLOR, FORCE_COLOR } = process.env;
+    const supportsColor = FORCE_COLOR
+      ? FORCE_COLOR !== "0"
+      : process.stdout.isTTY === true;
+    const color = supportsColor && !NO_COLOR && !options["no-color"];
     process.stdout.write(
       renderTable(analysis, {
         exampleFile: example.file,
