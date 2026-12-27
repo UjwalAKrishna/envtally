@@ -83,7 +83,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm pack --pack-destination "$RUNNER_TEMP/pack"
+      - name: Pack
+        run: |
+          mkdir "$RUNNER_TEMP/pack"
+          npm pack --pack-destination "$RUNNER_TEMP/pack"
       - name: Install the tarball globally and run it
         run: |
           npm install --global --prefix "$RUNNER_TEMP/global" "$RUNNER_TEMP"/pack/envtally-*.tgz
