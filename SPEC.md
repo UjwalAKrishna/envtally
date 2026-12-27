@@ -37,7 +37,7 @@ npx envtally --gh            # also check GitHub Actions secrets and variables
 | `--ignore <glob>` | Repeatable. Path glob to skip (simple `*`, `**`, `?` matcher implemented in-repo). |
 | `--strict` | Treat warnings as errors for the exit code. |
 | `--json` | Print the JSON report to stdout, nothing else. |
-| `--no-color` | Disable ANSI colour. Also honour `NO_COLOR` and non-TTY stdout. |
+| `--no-color` | Disable ANSI colour. Also honour `NO_COLOR` and non-TTY stdout. `FORCE_COLOR=1` enables colour without a TTY; `NO_COLOR` wins. |
 | `-h, --help`, `-v, --version` | Usual meaning. |
 
 Exit codes: `0` no errors, `1` drift found, `2` usage or runtime error (message on stderr).

@@ -8,11 +8,19 @@ import { fileURLToPath } from "node:url";
 const repository = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DRIFTED = ["examples/drifted", "--env", "local.env"];
 
-function envtally(...args: string[]) {
+// The node test runner sets FORCE_COLOR when it runs in a terminal.
+const { FORCE_COLOR: _force, NO_COLOR: _no, ...plainEnv } = process.env;
+
+function envtallyWith(env: Record<string, string>, ...args: string[]) {
   return spawnSync(process.execPath, ["src/cli.ts", ...args], {
     cwd: repository,
     encoding: "utf8",
+    env: { ...plainEnv, ...env },
   });
+}
+
+function envtally(...args: string[]) {
+  return envtallyWith({}, ...args);
 }
 
 test("reports every kind of local drift in examples/drifted", () => {
@@ -34,6 +42,16 @@ test("reports every kind of local drift in examples/drifted", () => {
     ].join("\n"),
   );
   assert.equal(status, 1);
+});
+
+test("colours piped output only when FORCE_COLOR asks for it", () => {
+  const isColoured = (env: Record<string, string>, ...flags: string[]) =>
+    envtallyWith(env, ...DRIFTED, ...flags).stdout.includes("\u001b[");
+  assert.equal(isColoured({}), false);
+  assert.equal(isColoured({ FORCE_COLOR: "1" }), true);
+  assert.equal(isColoured({ FORCE_COLOR: "0" }), false);
+  assert.equal(isColoured({ FORCE_COLOR: "1", NO_COLOR: "1" }), false);
+  assert.equal(isColoured({ FORCE_COLOR: "1" }, "--no-color"), false);
 });
 
 test("prints a JSON report with exactly the documented keys", () => {
